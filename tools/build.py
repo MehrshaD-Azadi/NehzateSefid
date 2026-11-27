@@ -247,6 +247,9 @@ def page_shell(title, desc, rel, body, nav_active='', search_index_path=None):
         <nav class="nav">
           <a href="{home}" class="{'active' if nav_active=='home' else ''}">صفحه اصلی</a>
           <a href="{home}#volumes" class="{'active' if nav_active=='volumes' else ''}">جلدها</a>
+          <a href="{rel}statements.html" class="{'active' if nav_active=='statements' else ''}">بیانیه‌ها</a>
+          <a href="{rel}gallery.html" class="{'active' if nav_active=='gallery' else ''}">گالری تصاویر</a>
+          <a href="{rel}social.html" class="{'active' if nav_active=='social' else ''}">شبکه‌های ارتباطی</a>
           <a href="{home}#about">درباره مجموعه</a>
         </nav>
       </div>
@@ -534,7 +537,7 @@ def render_volume(v, items):
     main.append('</div>')
 
     body = f'''
-  <section class="page-hero" style="background:linear-gradient(90deg, rgba(7,7,9,.92), rgba(7,7,9,.72)), url('../assets/img/branding/20.jpg') center/cover no-repeat;">
+  <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="../index.html">صفحه اصلی</a><span class="sep">/</span><a href="../index.html#volumes">جلدها</a><span class="sep">/</span><span>{esc(meta["title"])}</span></div>
       <div class="kicker">{esc(meta["title"])}</div>
@@ -656,13 +659,11 @@ def render_index(vols):
     </div>
   </section>
 
-  <section class="visual-band reveal">
-    <img class="band-bg" src="./assets/img/branding/Gemini_Generated_Image_y4m1bsy4m1bsy4m1.jpg" alt="">
-    <div class="band-overlay"></div>
+  <section class="section reveal" style="padding-top:24px;padding-bottom:24px">
     <div class="container">
       <span class="section-kicker">مجموعه هشت‌جلدی</span>
-      <h2>سفر از صفر تا صد و از صد تا صفر</h2>
-      <p>هشت جلد روایت مستند، از زادگاه و خانواده تا مهاجرت، نهضت سفید، اسناد تاریخی و گفتارهای معنوی.</p>
+      <h2 style="margin-bottom:10px">سفر از صفر تا صد و از صد تا صفر</h2>
+      <p style="max-width:65ch">هشت جلد روایت مستند، از زادگاه و خانواده تا مهاجرت، نهضت سفید، اسناد تاریخی و گفتارهای معنوی.</p>
     </div>
   </section>
 

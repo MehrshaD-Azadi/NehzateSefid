@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>بیانیه‌ها | نهضت سفید</title>
+  <meta name="description" content="بیانیه‌ها و اطلاعیه‌های نهضت سفید - آرشیو تصویری">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <style>
+    .statement-hero{padding:72px 0 40px;background:linear-gradient(180deg,rgba(227,194,122,.08),transparent 60%);border-bottom:1px solid var(--line-soft)}
+    .slider-wrap{position:relative;margin:28px 0 12px}
+    .slider-main{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(242,210,139,.2);background:#111;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+    .slider-track{display:flex;transition:transform .55s cubic-bezier(.2,.8,.2,1);direction:ltr}
+    .slide{min-width:100%;position:relative;direction:rtl}
+    .slide img{width:100%;max-height:min(78vh,760px);object-fit:contain;background:#0a0a0c;display:block;cursor:zoom-in}
+    .slide-cap{position:absolute;inset-inline:0;bottom:0;padding:40px 24px 20px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-weight:700;font-size:1.05rem}
+    .s-btn{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:1.8rem;cursor:pointer;z-index:3}
+    .s-btn:hover{background:rgba(242,210,139,.2);color:#F2D28B}
+    .s-prev{right:16px}.s-next{left:16px}
+    .thumbs{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:14px}
+    .thumb{border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;opacity:.65;transition:all .25s;background:#111}
+    .thumb img{width:100%;height:84px;object-fit:cover;display:block}
+    .thumb.active,.thumb:hover{opacity:1;border-color:rgba(242,210,139,.7)}
+    .stmt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:30px}
+    .stmt-card{background:var(--bg-card);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;transition:all .3s}
+    .stmt-card:hover{transform:translateY(-4px);border-color:rgba(242,210,139,.35);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+    .stmt-card img{width:100%;height:320px;object-fit:cover;display:block;cursor:zoom-in}
+    .stmt-card .body{padding:16px 18px}
+    .stmt-card h3{margin:0 0 6px;font-size:1.05rem;color:#fff}
+    .stmt-card p{margin:0;color:#F5F5F5;font-size:1rem}
+    @media(max-width:900px){.thumbs{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:560px){.thumbs{grid-template-columns:repeat(3,1fr)}.slide img{max-height:58vh}.s-btn{width:42px;height:42px}}
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark"><img src="./assets/img/branding/10.jpg" alt="لوگوی نهضت سفید"></span><span class="brand-text"><span class="brand-title">نهضت سفید</span><span class="brand-sub">عشق به پروردگار عالم — سعید محمدی دورکی</span></span></a>
+      <button class="menu-btn" aria-label="منو">☰</button>
+      <nav class="nav">
+        <a href="./index.html">صفحه اصلی</a>
+        <a href="./index.html#volumes">جلدها</a>
+        <a href="./statements.html" class="active">بیانیه‌ها</a>
+        <a href="./gallery.html">گالری تصاویر</a>
+        <a href="./social.html">شبکه‌های ارتباطی</a>
+        <a href="./index.html#about">درباره مجموعه</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="statement-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html">صفحه اصلی</a><span class="sep">/</span><span>بیانیه‌ها</span></div>
+      <div class="kicker">آرشیو رسمی</div>
+      <h1 class="reveal">بیانیه‌ها و اطلاعیه‌ها</h1>
+      <p class="lead reveal">در این بخش، بیانیه‌ها و اطلاعیه‌های تصویری به‌صورت اسلایدر و گالری با قابلیت بزرگ‌نمایی، جابجایی و مرور ارائه شده‌اند.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">نمایش اسلایدی</span>
+          <h2>اسلایدر بیانیه‌ها</h2>
+          <p>برای مشاهده در اندازه بزرگ روی تصویر کلیک کنید؛ در حالت بزرگ‌نمایی می‌توانید زوم، جابجایی و مرور کنید.</p>
+        </div>
+      </div>
+
+      <div class="slider-wrap reveal">
+        <div class="slider-main">
+          <div class="slider-track" id="stmtTrack">
+            <div class="slide"><a href="./assets/img/statements/image-001 (1).webp" data-lightbox="1" data-cap="بیانیه ۱"><img src="./assets/img/statements/image-001 (1).webp" alt="بیانیه ۱"></a><div class="slide-cap">بیانیه ۱</div></div>
+            <div class="slide"><a href="./assets/img/statements/image-001 (2).webp" data-lightbox="1" data-cap="بیانیه ۲"><img src="./assets/img/statements/image-001 (2).webp" alt="بیانیه ۲"></a><div class="slide-cap">بیانیه ۲</div></div>
+            <div class="slide"><a href="./assets/img/statements/image-001 (3).webp" data-lightbox="1" data-cap="بیانیه ۳"><img src="./assets/img/statements/image-001 (3).webp" alt="بیانیه ۳"></a><div class="slide-cap">بیانیه ۳</div></div>
+            <div class="slide"><a href="./assets/img/statements/image-001 (4).webp" data-lightbox="1" data-cap="بیانیه ۴"><img src="./assets/img/statements/image-001 (4).webp" alt="بیانیه ۴"></a><div class="slide-cap">بیانیه ۴</div></div>
+            <div class="slide"><a href="./assets/img/statements/image-001 (5).webp" data-lightbox="1" data-cap="بیانیه ۵"><img src="./assets/img/statements/image-001 (5).webp" alt="بیانیه ۵"></a><div class="slide-cap">بیانیه ۵</div></div>
+            <div class="slide"><a href="./assets/img/statements/image-001 (6).webp" data-lightbox="1" data-cap="بیانیه ۶"><img src="./assets/img/statements/image-001 (6).webp" alt="بیانیه ۶"></a><div class="slide-cap">بیانیه ۶</div></div>
+            <div class="slide"><a href="./assets/img/statements/image-001 (7).webp" data-lightbox="1" data-cap="بیانیه ۷"><img src="./assets/img/statements/image-001 (7).webp" alt="بیانیه ۷"></a><div class="slide-cap">بیانیه ۷</div></div>
+          </div>
+          <button class="s-btn s-prev" id="stmtPrev" aria-label="قبلی">‹</button>
+          <button class="s-btn s-next" id="stmtNext" aria-label="بعدی">›</button>
+        </div>
+        <div class="thumbs" id="stmtThumbs">
+          <div class="thumb active"><img src="./assets/img/statements/image-001 (1).webp" alt="بیانیه ۱"></div>
+          <div class="thumb"><img src="./assets/img/statements/image-001 (2).webp" alt="بیانیه ۲"></div>
+          <div class="thumb"><img src="./assets/img/statements/image-001 (3).webp" alt="بیانیه ۳"></div>
+          <div class="thumb"><img src="./assets/img/statements/image-001 (4).webp" alt="بیانیه ۴"></div>
+          <div class="thumb"><img src="./assets/img/statements/image-001 (5).webp" alt="بیانیه ۵"></div>
+          <div class="thumb"><img src="./assets/img/statements/image-001 (6).webp" alt="بیانیه ۶"></div>
+          <div class="thumb"><img src="./assets/img/statements/image-001 (7).webp" alt="بیانیه ۷"></div>
+        </div>
+      </div>
+
+      <div class="section-head reveal" style="margin-top:48px">
+        <div>
+          <span class="section-kicker">نمایش کارتی</span>
+          <h2>همه بیانیه‌ها</h2>
+          <p>نمایش کامل بیانیه‌ها در قالب کارت‌های تصویری با قابلیت بزرگ‌نمایی.</p>
+        </div>
+      </div>
+      <div class="stmt-grid reveal">
+        <article class="stmt-card"><a href="./assets/img/statements/image-001 (1).webp" data-lightbox="1" data-cap="بیانیه ۱"><img loading="lazy" src="./assets/img/statements/image-001 (1).webp" alt="بیانیه ۱"></a><div class="body"><h3>بیانیه ۱</h3><p>برای مشاهده کامل روی تصویر کلیک کنید.</p></div></article>
+        <article class="stmt-card"><a href="./assets/img/statements/image-001 (2).webp" data-lightbox="1" data-cap="بیانیه ۲"><img loading="lazy" src="./assets/img/statements/image-001 (2).webp" alt="بیانیه ۲"></a><div class="body"><h3>بیانیه ۲</h3><p>برای مشاهده کامل روی تصویر کلیک کنید.</p></div></article>
+        <article class="stmt-card"><a href="./assets/img/statements/image-001 (3).webp" data-lightbox="1" data-cap="بیانیه ۳"><img loading="lazy" src="./assets/img/statements/image-001 (3).webp" alt="بیانیه ۳"></a><div class="body"><h3>بیانیه ۳</h3><p>برای مشاهده کامل روی تصویر کلیک کنید.</p></div></article>
+        <article class="stmt-card"><a href="./assets/img/statements/image-001 (4).webp" data-lightbox="1" data-cap="بیانیه ۴"><img loading="lazy" src="./assets/img/statements/image-001 (4).webp" alt="بیانیه ۴"></a><div class="body"><h3>بیانیه ۴</h3><p>برای مشاهده کامل روی تصویر کلیک کنید.</p></div></article>
+        <article class="stmt-card"><a href="./assets/img/statements/image-001 (5).webp" data-lightbox="1" data-cap="بیانیه ۵"><img loading="lazy" src="./assets/img/statements/image-001 (5).webp" alt="بیانیه ۵"></a><div class="body"><h3>بیانیه ۵</h3><p>برای مشاهده کامل روی تصویر کلیک کنید.</p></div></article>
+        <article class="stmt-card"><a href="./assets/img/statements/image-001 (6).webp" data-lightbox="1" data-cap="بیانیه ۶"><img loading="lazy" src="./assets/img/statements/image-001 (6).webp" alt="بیانیه ۶"></a><div class="body"><h3>بیانیه ۶</h3><p>برای مشاهده کامل روی تصویر کلیک کنید.</p></div></article>
+        <article class="stmt-card"><a href="./assets/img/statements/image-001 (7).webp" data-lightbox="1" data-cap="بیانیه ۷"><img loading="lazy" src="./assets/img/statements/image-001 (7).webp" alt="بیانیه ۷"></a><div class="body"><h3>بیانیه ۷</h3><p>برای مشاهده کامل روی تصویر کلیک کنید.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">نهضت سفید</div>
+        <p>مجموعه «عشق به پروردگار عالم — یقین و ایمان به آفریدگار — از صفر تا صد و از صد تا صفر»</p>
+        <p style="margin-top:6px">اثر: سعید محمدی دورکی</p>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">صفحه اصلی</a>
+        <a href="./statements.html">بیانیه‌ها</a>
+        <a href="./gallery.html">گالری تصاویر</a>
+        <a href="./social.html">شبکه‌های ارتباطی</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-close" aria-label="بستن">×</button>
+    <button class="lb-prev" aria-label="قبلی">‹</button>
+    <button class="lb-next" aria-label="بعدی">›</button>
+    <div class="lb-body"><img src="" alt=""><div class="lb-cap"></div></div>
+  </div>
+
+  <script src="./assets/js/main.js"></script>
+  <script>
+    (function(){
+      const track=document.getElementById('stmtTrack');
+      const thumbs=[...document.querySelectorAll('#stmtThumbs .thumb')];
+      const slides=track.children.length;
+      let i=0;
+      function go(n){ i=(n+slides)%slides; track.style.transform='translateX(-'+(i*100)+'%)'; thumbs.forEach((t,idx)=>t.classList.toggle('active',idx===i)); }
+      document.getElementById('stmtPrev').addEventListener('click',()=>go(i-1));
+      document.getElementById('stmtNext').addEventListener('click',()=>go(i+1));
+      thumbs.forEach((t,idx)=>t.addEventListener('click',()=>go(idx)));
+      setInterval(()=>go(i+1), 5500);
+    })();
+  </script>
+</body>
+</html>
