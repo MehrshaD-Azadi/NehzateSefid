@@ -237,7 +237,7 @@ def page_shell(title, desc, rel, body, nav_active='', search_index_path=None):
     <header class="topbar">
       <div class="container topbar-inner">
         <a class="brand" href="{home}">
-          <span class="brand-mark">✦</span>
+          <span class="brand-mark"><img src="{rel}assets/img/branding/10.jpg" alt="لوگوی نهضت سفید"></span>
           <span class="brand-text">
             <span class="brand-title">نهضت سفید</span>
             <span class="brand-sub">عشق به پروردگار عالم — سعید محمدی دورکی</span>
@@ -248,7 +248,6 @@ def page_shell(title, desc, rel, body, nav_active='', search_index_path=None):
           <a href="{home}" class="{'active' if nav_active=='home' else ''}">صفحه اصلی</a>
           <a href="{home}#volumes" class="{'active' if nav_active=='volumes' else ''}">جلدها</a>
           <a href="{home}#about">درباره مجموعه</a>
-          <a href="https://github.com/MrOrganico/NehzateSefid" class="nav-cta" target="_blank" rel="noopener">گیت‌هاب</a>
         </nav>
       </div>
     </header>'''
@@ -263,7 +262,7 @@ def page_shell(title, desc, rel, body, nav_active='', search_index_path=None):
         <div class="footer-links">
           <a href="{home}">صفحه اصلی</a>
           <a href="{home}#volumes">جلدها</a>
-          <a href="https://github.com/MrOrganico/NehzateSefid" target="_blank" rel="noopener">مخزن گیت‌هاب</a>
+
         </div>
       </div>
     </footer>'''
@@ -492,7 +491,7 @@ def render_volume(v, items):
         aid = anchor_id(ch,'')
         ch_items = by_ch.get(ch, {})
         ch_count = sum(len(x) for x in ch_items.values())
-        main.append(f'<section class="chapter" id="{aid}">')
+        main.append(f'<section class="chapter reveal" id="{aid}">')
         main.append(f'<div class="chapter-header"><h2>{esc(ch)}</h2><p>{ch_count} فایل در این بخش</p></div>')
         if not ch_items:
             main.append('<div class="empty">برای این بخش در حال حاضر فایلی در مخزن منتشر نشده است.</div>')
@@ -516,7 +515,7 @@ def render_volume(v, items):
                 if not sitems: continue
                 sid = anchor_id(ch,sec)
                 sec_label = sec.split('\\')[-1] if sec else 'فایل‌های این بخش'
-                main.append(f'<div class="subsection" id="{sid}">')
+                main.append(f'<div class="subsection reveal" id="{sid}">')
                 main.append(f'<h3>{esc(sec_label)}</h3>')
                 # if images exist, show gallery then docs/other
                 img_items = [x for x in sitems if x.get('kind')=='image' and x.get('asset')]
@@ -535,7 +534,7 @@ def render_volume(v, items):
     main.append('</div>')
 
     body = f'''
-  <section class="page-hero">
+  <section class="page-hero" style="background:linear-gradient(90deg, rgba(7,7,9,.92), rgba(7,7,9,.72)), url('../assets/img/branding/20.jpg') center/cover no-repeat;">
     <div class="container">
       <div class="breadcrumb"><a href="../index.html">صفحه اصلی</a><span class="sep">/</span><a href="../index.html#volumes">جلدها</a><span class="sep">/</span><span>{esc(meta["title"])}</span></div>
       <div class="kicker">{esc(meta["title"])}</div>
@@ -570,15 +569,37 @@ def render_index(vols):
     chapters = sum(len(TOC.get(v,[])) for v in VOL_META)
 
     cards = []
-    for v, meta in VOL_META.items():
+    pano_cards = []
+    pano_imgs = [
+        './assets/img/branding/Gemini_Generated_Image_ejbjaiejbjaiejbj.jpg',
+        './assets/img/branding/Gemini_Generated_Image_u4ks1du4ks1du4ks.jpg',
+        './assets/img/branding/Gemini_Generated_Image_w3k51mw3k51mw3k5.jpg',
+        './assets/img/branding/Gemini_Generated_Image_y4m1bsy4m1bsy4m1.jpg',
+        './assets/img/branding/5785053019522143382.jpg',
+        './assets/img/branding/20.jpg',
+        './assets/img/branding/5785053019522143410.jpg',
+        './assets/img/branding/10.jpg',
+    ]
+    for i, (v, meta) in enumerate(VOL_META.items()):
         items = vols.get(v, [])
         count = len(items)
         imgs = sum(1 for f in items if f.get('kind')=='image')
         docs = sum(1 for f in items if f.get('kind')=='doc')
-        mb = sum((f.get('sizeMB') or 0) for f in items)
         href = './volumes/' + meta['slug'] + '.html'
+        pimg = pano_imgs[i % len(pano_imgs)]
+        pano_cards.append(f'''
+        <a class="pano-card" href="{href}">
+          <img src="{pimg}" alt="{esc(meta['title'])}" loading="lazy">
+          <div class="pano-overlay"></div>
+          <div class="pano-body">
+            <div class="pano-num">جلد {esc(v)}</div>
+            <div class="pano-title">{esc(meta['subtitle'])}</div>
+            <p class="pano-desc">{esc(meta['desc'])}</p>
+            <span class="btn btn-primary">ورود به جلد</span>
+          </div>
+        </a>''')
         cards.append(f'''
-        <a class="vol-card" href="{href}">
+        <a class="vol-card reveal" href="{href}">
           <div class="vol-num">جلد {esc(v)}</div>
           <h3>{esc(meta['subtitle'])}</h3>
           <p>{esc(meta['desc'])}</p>
@@ -593,7 +614,7 @@ def render_index(vols):
     body = f'''
   <section class="hero">
     <div class="container hero-grid">
-      <div>
+      <div class="reveal-right">
         <div class="kicker">مجموعه کتاب هشت‌جلدی</div>
         <h1>عشق به پروردگار عالم<br><span class="gold">یقین و ایمان به آفریدگار</span></h1>
         <p class="lead">از صفر تا صد و از صد تا صفر — روایت مستند زندگی، ایمان، مهاجرت، فعالیت‌های اقتصادی، نهضت سفید و گفتارهای معنوی سعید محمدی دورکی در هشت جلد.</p>
@@ -602,24 +623,19 @@ def render_index(vols):
           <a class="btn btn-ghost" href="#search">جستجو در مجموعه</a>
         </div>
         <div class="stats">
-          <div class="stat"><span class="stat-value">{total_vols}</span><span class="stat-label">جلد کتاب</span></div>
-          <div class="stat"><span class="stat-value">{chapters}</span><span class="stat-label">فصل و موضوع</span></div>
-          <div class="stat"><span class="stat-value">{total_imgs}</span><span class="stat-label">تصویر منتشرشده</span></div>
-          <div class="stat"><span class="stat-value">{total_docs}</span><span class="stat-label">سند متنی</span></div>
+          <div class="stat reveal"><span class="stat-value">{total_vols}</span><span class="stat-label">جلد کتاب</span></div>
+          <div class="stat reveal"><span class="stat-value">{chapters}</span><span class="stat-label">فصل و موضوع</span></div>
+          <div class="stat reveal"><span class="stat-value">{total_imgs}</span><span class="stat-label">تصویر منتشرشده</span></div>
+          <div class="stat reveal"><span class="stat-value">{total_docs}</span><span class="stat-label">سند متنی</span></div>
         </div>
       </div>
-      <div class="hero-visual">
+      <div class="hero-visual reveal-left">
         <div class="hero-frame">
-          <div class="hero-frame-inner">
-            <div class="frame-eyebrow">NEHZAT SEFID — DIGITAL ARCHIVE</div>
-            <h2 class="frame-title">نهضت سفید<span>آرشیو دیجیتال مجموعه هشت‌جلدی</span></h2>
-            <div class="frame-vols">
-              {''.join(f'<a class="frame-vol" href="./volumes/{VOL_META[v]["slug"]}.html"><strong>{v}</strong>جلد</a>' for v in VOL_META)}
-            </div>
-            <div class="frame-meta">
-              <span><i>✦</i> دسترسی آزاد</span>
-              <span><i>✦</i> ساختار فهرست‌محور</span>
-              <span><i>✦</i> نمایش اسناد و تصاویر</span>
+          <div class="hero-frame-inner" style="align-items:center;text-align:center;">
+            <img class="hero-emblem" src="./assets/img/branding/5785053019522143382.jpg" alt="پرچم نهضت سفید">
+            <div>
+              <div class="frame-eyebrow">NEHZAT SEFID — DIGITAL ARCHIVE</div>
+              <h2 class="frame-title">نهضت سفید<span>آرشیو دیجیتال مجموعه هشت‌جلدی</span></h2>
             </div>
           </div>
         </div>
@@ -640,15 +656,32 @@ def render_index(vols):
     </div>
   </section>
 
+  <section class="visual-band reveal">
+    <img class="band-bg" src="./assets/img/branding/Gemini_Generated_Image_y4m1bsy4m1bsy4m1.jpg" alt="">
+    <div class="band-overlay"></div>
+    <div class="container">
+      <span class="section-kicker">مجموعه هشت‌جلدی</span>
+      <h2>سفر از صفر تا صد و از صد تا صفر</h2>
+      <p>هشت جلد روایت مستند، از زادگاه و خانواده تا مهاجرت، نهضت سفید، اسناد تاریخی و گفتارهای معنوی.</p>
+    </div>
+  </section>
+
   <section class="section" id="volumes">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div>
-          <span class="section-kicker">ساختار مجموعه</span>
+          <span class="section-kicker">مرور جلدها</span>
           <h2>هشت جلد کتاب</h2>
-          <p>هر جلد دارای صفحه اختصاصی، فهرست فصل‌ها، اسناد متنی قابل خواندن و گالری تصاویر است.</p>
+          <p>برای مشاهده هر جلد، کارت مربوطه را انتخاب کنید. هر جلد دارای فهرست فصل‌ها، اسناد خواندنی، گالری تصاویر و ساختار کامل موضوعات است.</p>
         </div>
       </div>
+    </div>
+    <div class="panorama reveal">
+      <div class="panorama-track">
+        {''.join(pano_cards)}
+      </div>
+    </div>
+    <div class="container" style="margin-top:28px">
       <div class="volumes-grid">
         {''.join(cards)}
       </div>
@@ -657,8 +690,21 @@ def render_index(vols):
 
   <section class="section" id="about" style="padding-top:0">
     <div class="container">
-      <div class="notice">
-        <strong>درباره این آرشیو:</strong> این وب‌سایت برای انتشار ساختارمند مجموعه هشت‌جلدی «عشق به پروردگار عالم» تهیه شده است. در این نسخه، محتوای نوشتاری و تصویری منتشر شده و فایل‌های صوتی در مخزن بارگذاری نشده‌اند؛ با این حال جایگاه بخش‌های صوتی و ویدئویی در ساختار جلدها حفظ شده است.
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">درباره مجموعه</span>
+          <h2>آرشیو دیجیتال نهضت سفید</h2>
+          <p>این وب‌سایت برای انتشار ساختارمند، خوانا و دسترس‌پذیر مجموعه هشت‌جلدی «عشق به پروردگار عالم» طراحی شده است.</p>
+        </div>
+      </div>
+      <div class="gallery reveal" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:28px;">
+        <a class="gallery-item" href="./assets/img/branding/Gemini_Generated_Image_ejbjaiejbjaiejbj.jpg" data-lightbox="1" data-cap="تصویر مجموعه"><img loading="lazy" src="./assets/img/branding/Gemini_Generated_Image_ejbjaiejbjaiejbj.jpg" alt="تصویر مجموعه"><span class="gallery-cap">تصویر مجموعه</span></a>
+        <a class="gallery-item" href="./assets/img/branding/Gemini_Generated_Image_u4ks1du4ks1du4ks.jpg" data-lightbox="1" data-cap="تصویر مجموعه"><img loading="lazy" src="./assets/img/branding/Gemini_Generated_Image_u4ks1du4ks1du4ks.jpg" alt="تصویر مجموعه"><span class="gallery-cap">تصویر مجموعه</span></a>
+        <a class="gallery-item" href="./assets/img/branding/Gemini_Generated_Image_w3k51mw3k51mw3k5.jpg" data-lightbox="1" data-cap="تصویر مجموعه"><img loading="lazy" src="./assets/img/branding/Gemini_Generated_Image_w3k51mw3k51mw3k5.jpg" alt="تصویر مجموعه"><span class="gallery-cap">تصویر مجموعه</span></a>
+        <a class="gallery-item" href="./assets/img/branding/5785053019522143410.jpg" data-lightbox="1" data-cap="تصویر مجموعه"><img loading="lazy" src="./assets/img/branding/5785053019522143410.jpg" alt="تصویر مجموعه"><span class="gallery-cap">تصویر مجموعه</span></a>
+      </div>
+      <div class="notice reveal">
+        <strong>درباره این آرشیو:</strong> در این نسخه، محتوای نوشتاری و تصویری منتشر شده و فایل‌های صوتی در مخزن بارگذاری نشده‌اند؛ با این حال جایگاه بخش‌های صوتی و ویدئویی در ساختار جلدها حفظ شده است. تصاویر برای مشاهده بهتر وب بهینه شده‌اند و قابلیت بزرگ‌نمایی برای همه تصاویر فعال است.
       </div>
     </div>
   </section>
